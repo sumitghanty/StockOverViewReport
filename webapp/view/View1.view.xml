@@ -1,0 +1,528 @@
+<mvc:View
+    controllerName="com.crescent.app.sobomreport.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+>
+    <f:DynamicPage
+        id="pageId"
+        headerExpanded="{/headerExpanded}"
+    >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <svm:SmartVariantManagement
+                        id="svm"
+                        showExecuteOnSelection="true"
+                    />
+                </f:heading>
+                <f:expandedContent>
+                    <Text
+                        id="expandedLabel"
+                        text="No filters active"
+                    />
+                </f:expandedContent>
+                <f:snappedContent>
+                    <Text
+                        id="snappedLabel"
+                        text="No filters active"
+                    />
+                </f:snappedContent>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar
+                        id="filterbar"
+                        persistencyKey="salesOrderBOMPersKey"
+                        useToolbar="false"
+                        search=".onSearch"
+                        filterChange=".onFilterChange"
+                        afterVariantLoad=".onAfterVariantLoad"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem
+                                name="sales_order_no"
+                                label="Sales Order Number"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="idSalesOrderInput"
+                                        placeholder="Enter Sales Order Number"
+                                        liveChange=".onSalesOrderChange"
+                                        showClearIcon="true"
+                                        required="true"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onSalesOrderValueHelp"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <VBox>
+                <OverflowToolbar>
+                    <content>
+                        <Title
+                            text="Sales Order BOM Report"
+                            level="H2"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            icon="sap-icon://excel-attachment"
+                            press="onExport"
+                            visible="true"
+                        />
+                    </content>
+                </OverflowToolbar>
+
+                <ScrollContainer
+                    width="100%"
+                    height="auto"
+                    horizontal="true"
+                    vertical="false"
+                >
+                    <Table
+                        id="soBOMTable"
+                        items="{path: 'bomData>/results'}"
+                        inset="false"
+                        fixedLayout="false"
+                        width="100%"
+                        sticky="ColumnHeaders"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        busyIndicatorDelay="0"
+                        mode="None"
+                    >
+                        <!-- Column Definitions -->
+                        <columns>
+                            <Column
+                                width="25rem"
+                                hAlign="Center"
+                            >
+                                <Text
+                                    text="SO No"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="14rem"
+                                hAlign="Center"
+                            >
+                                <Text
+                                    text="SO Row Number"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="25rem"
+                                hAlign="Center"
+                            >
+                                <Text
+                                    text="SO Date"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Center"
+                            >
+                                <Text
+                                    text="Delivery Date"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Center"
+                            >
+                                <Text
+                                    text="Plant"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="14rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Customer Code"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="12rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Material Code"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Material Name"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="SO_Open_Qty"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="OrderQuantityunit"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Profit_Center_Name"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Our_Committed_Del_Date"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Component_Material_Code"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="25rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Component_Material_Name"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Component_Qty"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Component_Material_Group_Name"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Component_Stock"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="25rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="PR_No"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="25rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="PR_Date"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="PR_Qty"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Open_PO_Qty"
+                                    wrapping="false"
+                                />
+                            </Column><Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Open_PR_Qty"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Pallet_PCD_Box_Size"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="BOLT_SIZE"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Qty_of_Pallet_PCD_Box"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Std_No_of_Pcs_Pack"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="Qty_of_Bolt"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="BOLT_REQD"
+                                    wrapping="false"
+                                />
+                            </Column>
+                            <Column
+                                width="20rem"
+                                hAlign="Begin"
+                            >
+                                <Text
+                                    text="PALLET_REQD"
+                                    wrapping="false"
+                                />
+                            </Column>
+                        </columns>
+
+                        <!-- Cell Bindings with no wrap -->
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text
+                                        text="{path: 'bomData>SO_No', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>SO_Row_Number', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>SO_Dt', formatter: '.noWrapDateYYYYMMDD'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Del_Dt', formatter: '.noWrapDateYYYYMMDD'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Plant', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Customer_Code', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Material_No', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Material_Name', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>SO_Open_Qty', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>OrderQuantityunit', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Profit_Center_Name', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Our_Committed_Del_Date', formatter: '.noWrapDateYYYYMMDD'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Component_Material_Code', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Component_Material_Name', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Component_Qty', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Component_Material_Group_Name', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Component_Stock', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>PR_No', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>PR_Date', formatter: '.noWrapDateYYYYMMDD'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>PR_Qty', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Open_PO_Qty', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    /><Text
+                                        text="{path: 'bomData>Open_PR_Qty', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Pallet_PCD_Box_Size', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>BOLT_SIZE', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Qty_of_Pallet_PCD_Box', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Std_No_of_Pcs_Pack', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>Qty_of_Bolt', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>BOLT_REQD', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                    <Text
+                                        text="{path: 'bomData>PALLET_REQD', formatter: '.noWrapSpace'}"
+                                        wrapping="false"
+                                        noWrap="true"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </ScrollContainer>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

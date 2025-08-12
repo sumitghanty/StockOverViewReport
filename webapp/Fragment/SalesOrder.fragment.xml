@@ -1,0 +1,39 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="idSalesOrderDialog"
+        title="Select Sales Order Number"
+        draggable="true"
+        resizable="true"
+        afterClose=".onCloseSalesOrderDialog"
+    >
+        <content>
+            <Toolbar>
+                <SearchField
+                    id="idSalesOrderSearchField"
+                    placeholder="Search..."
+                    liveChange=".onSearchSalesOrder"
+                />
+                <ToolbarSpacer />
+            </Toolbar>
+            <List
+                id="idSalesOrderList"
+                mode="SingleSelect"
+                items="{F4Data>/results}"
+                selectionChange=".onSalesOrderSelectionChange"
+                growing="true"
+                growingThreshold="2000"
+            >
+                <StandardListItem
+                    title="{F4Data>SO}"
+                />
+            </List>
+        </content>
+        <buttons>
+            <Button text="OK" press=".onSelectSalesOrder" />
+            <Button text="Cancel" press=".onCloseSalesOrderDialog" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>
