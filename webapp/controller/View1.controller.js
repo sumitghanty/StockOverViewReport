@@ -22,6 +22,7 @@ sap.ui.define([
         onInit() {
             this.fetchF4SOData();
         },
+        
         onSearch: function () {
 
             var oView = this.getView();
@@ -34,7 +35,6 @@ sap.ui.define([
             // Call backend with dynamic SO number
             this.getDataFromBackend2(sSONumber);
         },
-
 
         fetchF4SOData: function () {
             var that = this;
@@ -67,7 +67,6 @@ sap.ui.define([
 
             readData(); // start first call
         },
-
 
         onSalesOrderValueHelp: function () {
             var oView = this.getView();
@@ -113,7 +112,6 @@ sap.ui.define([
             // Apply the filter
             oBinding.filter(aFilters);
         },
-
 
         getDataFromBackend2: function (sSONumber) {
             var that = this;
@@ -184,7 +182,6 @@ sap.ui.define([
             this.byId("idSalesOrderDialog").close();
         },
 
-
         onExport: function () {
             var oTable = this.byId("soBOMTable");
             // replace with your table ID
@@ -225,10 +222,12 @@ sap.ui.define([
                 oSheet.destroy();
             });
         },
+
         noWrapSpace: function (value) {
             if (!value) return "";
             return String(value).replace(/ /g, "\u00A0"); // Replace spaces with non-breaking spaces
         },
+
         noWrapDateYYYYMMDD: function (oValue) {
             if (!oValue) return "";
             try {
