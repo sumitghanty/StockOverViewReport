@@ -295,7 +295,8 @@
                                     text="Open_PO_Qty"
                                     wrapping="false"
                                 />
-                            </Column><Column
+                            </Column>
+                            <Column
                                 width="20rem"
                                 hAlign="Begin"
                             >

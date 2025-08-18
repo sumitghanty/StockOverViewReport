@@ -22,7 +22,7 @@ sap.ui.define([
         onInit() {
             this.fetchF4SOData();
         },
-        
+
         onSearch: function () {
 
             var oView = this.getView();
@@ -30,6 +30,7 @@ sap.ui.define([
 
             if (!sSONumber) {
                 MessageToast.show("Please enter Sales Order Number");
+
                 return;
             }
             // Call backend with dynamic SO number
@@ -184,25 +185,31 @@ sap.ui.define([
 
         onExport: function () {
             var oTable = this.byId("soBOMTable");
-            // replace with your table ID
             var aTableItems = oTable.getBinding("items").getContexts();
 
-            // Prepare data from table
+            // Helper: format JS Date or date string to "dd-mm-yyyy"
+            function formatDate(date) {
+                if (!date) return "";
+
+                let oDate;
+                if (date instanceof Date && !isNaN(date)) {
+                    oDate = date;
+                } else {
+                    // Try to parse string into Date object
+                    oDate = new Date(date);
+                    if (isNaN(oDate)) return date; // If parsing fails, return original
+                }
+
+                let dd = String(oDate.getDate()).padStart(2, "0");
+                let mm = String(oDate.getMonth() + 1).padStart(2, "0");
+                let yyyy = oDate.getFullYear();
+
+                return `${dd}-${mm}-${yyyy}`;
+            }
+
             var aData = aTableItems.map(function (oContext) {
                 var obj = Object.assign({}, oContext.getObject());
 
-                // Helper to format date as YYYYMMDD
-                function formatDate(date) {
-                    if (date instanceof Date && !isNaN(date)) {
-                        var yyyy = date.getFullYear();
-                        var mm = String(date.getMonth() + 1).padStart(2, "0");
-                        var dd = String(date.getDate()).padStart(2, "0");
-                        return yyyy + mm + dd;
-                    }
-                    return date; // return as is if not a valid date
-                }
-
-                // List all date fields to transform
                 ["Del_Dt", "Our_Committed_Del_Date", "SO_Dt", "PR_Date"].forEach(function (field) {
                     obj[field] = formatDate(obj[field]);
                 });
@@ -210,9 +217,8 @@ sap.ui.define([
                 return obj;
             });
 
-            // Create spreadsheet
             var oSettings = {
-                workbook: { columns: this.getExportColumns() }, // <-- get columns from method
+                workbook: { columns: this.getExportColumns() },
                 dataSource: aData,
                 fileName: "BOM_Report.xlsx"
             };
@@ -235,42 +241,18 @@ sap.ui.define([
                 let year = oDate.getFullYear();
                 let month = String(oDate.getMonth() + 1).padStart(2, "0");
                 let day = String(oDate.getDate()).padStart(2, "0");
-                return `${year}${month}${day}`;
+                return `${day}-${month}-${year}`;
             } catch (e) {
                 return oValue;
             }
         },
 
         getExportColumns: function () {
-            const formatDate = function (value) {
-                if (!value) return "";
-                const oDate = new Date(value);
-                return oDate.getFullYear() +
-                    String(oDate.getMonth() + 1).padStart(2, '0') +
-                    String(oDate.getDate()).padStart(2, '0');
-            };
-
             return [
                 { label: "SO No", property: "SO_No" },
                 { label: "SO Row Number", property: "SO_Row_Number" },
-                {
-                    label: "SO Date",
-                    property: "SO_Dt",
-                    template: {
-                        content: function (rowData) {
-                            return formatDate(rowData.SO_Dt);
-                        }
-                    }
-                },
-                {
-                    label: "Delivery Date",
-                    property: "Del_Dt",
-                    template: {
-                        content: function (rowData) {
-                            return formatDate(rowData.Del_Dt);
-                        }
-                    }
-                },
+                { label: "SO Date", property: "SO_Dt" }, // Already formatted in onExport
+                { label: "Delivery Date", property: "Del_Dt" },
                 { label: "Customer Code", property: "Customer_Code" },
                 { label: "Plant", property: "Plant" },
                 { label: "Material No", property: "Material_No" },
@@ -278,30 +260,14 @@ sap.ui.define([
                 { label: "SO Open Qty", property: "SO_Open_Qty" },
                 { label: "Order Quantity Unit", property: "OrderQuantityunit" },
                 { label: "Profit Center Name", property: "Profit_Center_Name" },
-                {
-                    label: "Our Committed Delivery Date",
-                    property: "Our_Committed_Del_Date",
-                    template: {
-                        content: function (rowData) {
-                            return formatDate(rowData.Our_Committed_Del_Date);
-                        }
-                    }
-                },
+                { label: "Our Committed Delivery Date", property: "Our_Committed_Del_Date" },
                 { label: "Component Material Code", property: "Component_Material_Code" },
                 { label: "Component Material Name", property: "Component_Material_Name" },
                 { label: "Component Qty", property: "Component_Qty" },
                 { label: "Component Material Group Name", property: "Component_Material_Group_Name" },
                 { label: "Component Stock", property: "Component_Stock" },
                 { label: "PR No", property: "PR_No" },
-                {
-                    label: "PR Date",
-                    property: "PR_Date",
-                    template: {
-                        content: function (rowData) {
-                            return formatDate(rowData.PR_Date);
-                        }
-                    }
-                },
+                { label: "PR Date", property: "PR_Date" },
                 { label: "PR Qty", property: "PR_Qty" },
                 { label: "Open PO Qty", property: "Open_PO_Qty" },
                 { label: "Open PR Qty", property: "Open_PR_Qty" },
